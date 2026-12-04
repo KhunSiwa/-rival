@@ -27,14 +27,18 @@ const CRATE_PLACEMENTS: Array<{
   scale: number
 }> = [
   // Blue command sector supply crates
-  { pos: [-16.2, 0.55, -21.5], rotY: 0.35, scale: 0.55 },
-  { pos: [16.2, 0.55, -21.5], rotY: -0.35, scale: 0.55 },
+  { pos: [-26.5, 0.55, -36.0], rotY: 0.35, scale: 0.65 },
+  { pos: [26.5, 0.55, -36.0], rotY: -0.35, scale: 0.65 },
+  { pos: [-14.0, 0.55, -42.5], rotY: 0.18, scale: 0.6 },
+  { pos: [14.0, 0.55, -42.5], rotY: -0.18, scale: 0.6 },
   // Red vanguard sector supply crates
-  { pos: [-16.2, 0.55, 21.5], rotY: 0.45, scale: 0.55 },
-  { pos: [16.2, 0.55, 21.5], rotY: -0.45, scale: 0.55 },
-  // Mid flank deck tactical cargo crates
-  { pos: [-18.2, 2.55, -4.2], rotY: 0.2, scale: 0.52 },
-  { pos: [18.2, 2.55, 4.2], rotY: -0.2, scale: 0.52 },
+  { pos: [-26.5, 0.55, 36.0], rotY: 0.45, scale: 0.65 },
+  { pos: [26.5, 0.55, 36.0], rotY: -0.45, scale: 0.65 },
+  { pos: [-14.0, 0.55, 42.5], rotY: 0.22, scale: 0.6 },
+  { pos: [14.0, 0.55, 42.5], rotY: -0.22, scale: 0.6 },
+  // Elevated side overlook balcony tactical cargo crates
+  { pos: [-41.5, 3.72, -5.2], rotY: 0.2, scale: 0.58 },
+  { pos: [41.5, 3.72, 5.2], rotY: -0.2, scale: 0.58 },
 ]
 
 const BARREL_PLACEMENTS: Array<{
@@ -42,10 +46,12 @@ const BARREL_PLACEMENTS: Array<{
   rotY: number
   scale: number
 }> = [
-  { pos: [-17.4, 0.48, -20.2], rotY: 0.1, scale: 0.65 },
-  { pos: [17.4, 0.48, -20.2], rotY: 1.2, scale: 0.65 },
-  { pos: [-17.4, 0.48, 20.2], rotY: 0.8, scale: 0.65 },
-  { pos: [17.4, 0.48, 20.2], rotY: 2.1, scale: 0.65 },
+  { pos: [-28.2, 0.48, -34.2], rotY: 0.1, scale: 0.72 },
+  { pos: [28.2, 0.48, -34.2], rotY: 1.2, scale: 0.72 },
+  { pos: [-28.2, 0.48, 34.2], rotY: 0.8, scale: 0.72 },
+  { pos: [28.2, 0.48, 34.2], rotY: 2.1, scale: 0.72 },
+  { pos: [-20.5, 0.48, -14.8], rotY: 0.4, scale: 0.68 },
+  { pos: [20.5, 0.48, 14.8], rotY: 1.7, scale: 0.68 },
 ]
 
 const FENCE_PLACEMENTS: Array<{
@@ -53,10 +59,10 @@ const FENCE_PLACEMENTS: Array<{
   rotY: number
   scale: [number, number, number]
 }> = [
-  { pos: [-13.5, 0, -25.2], rotY: 0, scale: [3.2, 2.4, 3.2] },
-  { pos: [13.5, 0, -25.2], rotY: 0, scale: [3.2, 2.4, 3.2] },
-  { pos: [-13.5, 0, 25.2], rotY: Math.PI, scale: [3.2, 2.4, 3.2] },
-  { pos: [13.5, 0, 25.2], rotY: Math.PI, scale: [3.2, 2.4, 3.2] },
+  { pos: [-28.0, 0, -44.0], rotY: 0, scale: [3.8, 2.6, 3.8] },
+  { pos: [28.0, 0, -44.0], rotY: 0, scale: [3.8, 2.6, 3.8] },
+  { pos: [-28.0, 0, 44.0], rotY: Math.PI, scale: [3.8, 2.6, 3.8] },
+  { pos: [28.0, 0, 44.0], rotY: Math.PI, scale: [3.8, 2.6, 3.8] },
 ]
 
 const TOWER_PLACEMENTS: Array<{
@@ -64,10 +70,10 @@ const TOWER_PLACEMENTS: Array<{
   rotY: number
   scale: number
 }> = [
-  { pos: [-19.2, 1.9, -28.2], rotY: 0.78, scale: 1.35 },
-  { pos: [19.2, 1.9, -28.2], rotY: -0.78, scale: 1.35 },
-  { pos: [-19.2, 1.9, 28.2], rotY: 2.35, scale: 1.35 },
-  { pos: [19.2, 1.9, 28.2], rotY: -2.35, scale: 1.35 },
+  { pos: [-38.0, 2.2, -48.0], rotY: 0.78, scale: 1.6 },
+  { pos: [38.0, 2.2, -48.0], rotY: -0.78, scale: 1.6 },
+  { pos: [-38.0, 2.2, 48.0], rotY: 2.35, scale: 1.6 },
+  { pos: [38.0, 2.2, 48.0], rotY: -2.35, scale: 1.6 },
 ]
 
 export function ImportedArenaProps() {

@@ -380,6 +380,108 @@ function CyberFistsMesh({
   )
 }
 
+/** 3D First-Person Cyber Blade (Melee Upgrade Lv.2) */
+function CyberBladeMesh({
+  bladeRef,
+  accent,
+}: {
+  bladeRef: React.RefObject<THREE.Group | null>
+  accent: string
+}) {
+  return (
+    <group ref={bladeRef} position={[0.04, -0.04, -0.12]} rotation={[0.28, -0.24, 0.18]}>
+      {/* Tactical Armored Forearm & Hand */}
+      <mesh position={[0, -0.09, 0.16]} rotation={[0.18, 0, 0]}>
+        <boxGeometry args={[0.08, 0.08, 0.22]} />
+        <meshStandardMaterial color="#1e293b" metalness={0.74} roughness={0.3} />
+      </mesh>
+      {/* Carbon-weave Dagger Grip */}
+      <mesh position={[0, -0.04, 0.02]} rotation={[0.25, 0, 0]}>
+        <cylinderGeometry args={[0.022, 0.025, 0.15, 10]} />
+        <meshStandardMaterial color="#0f172a" metalness={0.55} roughness={0.5} />
+      </mesh>
+      {/* Pommel Energy Cap */}
+      <mesh position={[0, -0.115, 0.04]}>
+        <octahedronGeometry args={[0.024, 0]} />
+        <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={2.8} />
+      </mesh>
+      {/* Titanium Crossguard */}
+      <mesh position={[0, 0.035, -0.01]}>
+        <boxGeometry args={[0.11, 0.022, 0.042]} />
+        <meshStandardMaterial color="#64748b" metalness={0.86} roughness={0.22} />
+      </mesh>
+      {/* Solid Titanium Blade Spine */}
+      <mesh position={[0, 0.21, -0.05]} rotation={[-0.22, 0, 0]}>
+        <boxGeometry args={[0.016, 0.34, 0.048]} />
+        <meshStandardMaterial color="#cbd5e1" metalness={0.88} roughness={0.18} />
+      </mesh>
+      {/* Glowing Plasma Cutting Edge */}
+      <mesh position={[0, 0.22, -0.082]} rotation={[-0.22, 0, 0]}>
+        <boxGeometry args={[0.008, 0.36, 0.022]} />
+        <meshStandardMaterial color="#f43f5e" emissive="#fb7185" emissiveIntensity={3.8} />
+      </mesh>
+      {/* Sharp Tapered Blade Tip */}
+      <mesh position={[0, 0.405, -0.105]} rotation={[-0.22, 0, 0]}>
+        <coneGeometry args={[0.032, 0.095, 4]} />
+        <meshStandardMaterial color="#fda4af" emissive="#fb7185" emissiveIntensity={3.2} />
+      </mesh>
+    </group>
+  )
+}
+
+/** 3D First-Person Quantum Katana (Melee Upgrade Lv.3) */
+function QuantumKatanaMesh({
+  bladeRef,
+}: {
+  bladeRef: React.RefObject<THREE.Group | null>
+}) {
+  return (
+    <group ref={bladeRef} position={[0.06, -0.06, -0.1]} rotation={[0.36, -0.32, 0.22]}>
+      {/* Wrapped Tsuka Hilt */}
+      <mesh position={[0, -0.07, 0.04]} rotation={[0.15, 0, 0]}>
+        <cylinderGeometry args={[0.02, 0.023, 0.24, 12]} />
+        <meshStandardMaterial color="#0f172a" metalness={0.5} roughness={0.55} />
+      </mesh>
+      {/* Hilt Neon Diamond Banding */}
+      {[-0.12, -0.07, -0.02].map((yPos, idx) => (
+        <mesh key={idx} position={[0, yPos, 0.04]} rotation={[0.15, 0, 0]}>
+          <torusGeometry args={[0.023, 0.004, 8, 16]} />
+          <meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={3.0} />
+        </mesh>
+      ))}
+      {/* Ornate Glowing Tsuba Guard */}
+      <mesh position={[0, 0.055, 0.02]} rotation={[0.15, 0, 0]}>
+        <cylinderGeometry args={[0.068, 0.068, 0.014, 8]} />
+        <meshStandardMaterial color="#334155" metalness={0.9} roughness={0.18} />
+      </mesh>
+      <mesh position={[0, 0.055, 0.02]} rotation={[Math.PI / 2 + 0.15, 0, 0]}>
+        <torusGeometry args={[0.068, 0.006, 8, 16]} />
+        <meshStandardMaterial color="#22d3ee" emissive="#22d3ee" emissiveIntensity={3.4} />
+      </mesh>
+      {/* Long Dark-Alloy Katana Spine */}
+      <mesh position={[0, 0.36, -0.04]} rotation={[-0.18, 0, 0]}>
+        <boxGeometry args={[0.012, 0.62, 0.036]} />
+        <meshStandardMaterial color="#e2e8f0" metalness={0.92} roughness={0.14} />
+      </mesh>
+      {/* Dual-Layer Quantum Plasma Edge */}
+      <mesh position={[0, 0.37, -0.066]} rotation={[-0.18, 0, 0]}>
+        <boxGeometry args={[0.006, 0.65, 0.022]} />
+        <meshStandardMaterial color="#38bdf8" emissive="#22d3ee" emissiveIntensity={4.2} />
+      </mesh>
+      {/* Rose Hyper-Core Energy Vein */}
+      <mesh position={[0, 0.35, -0.046]} rotation={[-0.18, 0, 0]}>
+        <boxGeometry args={[0.015, 0.56, 0.009]} />
+        <meshStandardMaterial color="#fb7185" emissive="#f43f5e" emissiveIntensity={3.6} />
+      </mesh>
+      {/* Katana Kissaki Tip */}
+      <mesh position={[0, 0.71, -0.118]} rotation={[-0.18, 0, 0]}>
+        <coneGeometry args={[0.026, 0.12, 4]} />
+        <meshStandardMaterial color="#bae6fd" emissive="#38bdf8" emissiveIntensity={4.0} />
+      </mesh>
+    </group>
+  )
+}
+
 function getMuzzleZ(weapon: WeaponId | null): number {
   if (!weapon) return -0.34
   switch (weapon) {
@@ -408,6 +510,7 @@ export function WeaponViewmodel() {
   const muzzleRef = useRef<THREE.Mesh>(null)
   const leftFistRef = useRef<THREE.Group>(null)
   const rightFistRef = useRef<THREE.Group>(null)
+  const meleeBladeRef = useRef<THREE.Group>(null)
   const punchHandToggleRef = useRef(0)
   const lastTrackedShotAtRef = useRef(0)
   const bobPhaseRef = useRef(0)
@@ -416,6 +519,7 @@ export function WeaponViewmodel() {
   const sprintLerpRef = useRef(0)
 
   const weapon: WeaponId | null = useGameStore((s) => selectMyPlayer(s)?.weapon ?? null)
+  const meleeTier: number = useGameStore((s) => selectMyPlayer(s)?.meleeTier ?? 1)
   const alive = useGameStore((s) => selectMyPlayer(s)?.alive ?? false)
   const phase = useGameStore((s) => s.room?.phase ?? 'lobby')
   const isAdsZoom = useGameStore((s) => s.isAdsZoom)
@@ -500,6 +604,20 @@ export function WeaponViewmodel() {
       rightFistRef.current.position.set(0.06 - rThrust * 0.06, -0.01 + rThrust * 0.03, -0.1 - rThrust * 0.28)
     }
 
+    if (isUnarmed && meleeBladeRef.current) {
+      const slashSide = punchHandToggleRef.current === 0 ? 1 : -1
+      meleeBladeRef.current.position.set(
+        0.05 - punchThrust * 0.22 * slashSide,
+        -0.05 - punchThrust * 0.08,
+        -0.11 - punchThrust * 0.18,
+      )
+      meleeBladeRef.current.rotation.set(
+        0.32 + punchThrust * 0.95,
+        -0.28 + punchThrust * 0.72 * slashSide,
+        0.2 + punchThrust * 1.15 * slashSide,
+      )
+    }
+
     if (muzzleRef.current) {
       const flashVisible = msSinceShot < 68
       muzzleRef.current.visible = flashVisible
@@ -513,7 +631,7 @@ export function WeaponViewmodel() {
 
   if (!alive || phase !== 'playing') return null
   const spec = weapon ? WEAPONS[weapon] : null
-  const accentColor = spec ? spec.accentColor : '#fb7185'
+  const accentColor = spec ? spec.accentColor : meleeTier >= 3 ? '#22d3ee' : '#fb7185'
   const muzzleZ = getMuzzleZ(weapon)
 
   const fallbackMesh = weapon ? (
@@ -537,11 +655,15 @@ export function WeaponViewmodel() {
           <Suspense fallback={fallbackMesh}>
             <ImportedWeaponModel weapon={weapon} accent={accentColor} />
           </Suspense>
+        ) : meleeTier >= 3 ? (
+          <QuantumKatanaMesh bladeRef={meleeBladeRef} />
+        ) : meleeTier === 2 ? (
+          <CyberBladeMesh bladeRef={meleeBladeRef} accent={accentColor} />
         ) : (
           <CyberFistsMesh leftFistRef={leftFistRef} rightFistRef={rightFistRef} accent={accentColor} />
         )}
 
-        {/* Multi-plane plasma muzzle / fist impact flash */}
+        {/* Multi-plane plasma muzzle / melee slash flash */}
         <mesh ref={muzzleRef} position={[0, 0.025, muzzleZ]} visible={false}>
           <octahedronGeometry args={[0.085, 0]} />
           <meshBasicMaterial color={accentColor} transparent opacity={0.94} />

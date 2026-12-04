@@ -1,3 +1,4 @@
+import { Html } from '@react-three/drei'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Suspense, useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
@@ -5,6 +6,7 @@ import { ARENA_BOUNDS, ARENA_BOXES, JUMP_PADS, TEAM_SPAWNS, type ArenaBox } from
 import { useGameStore } from '../store/useGameStore.ts'
 import { EffectsLayer } from './EffectsLayer.tsx'
 import { ImportedArenaProps } from './ImportedArenaProps.tsx'
+import { ImportedWeaponModel } from './ImportedWeaponModel.tsx'
 import { PlayerController } from './PlayerController.tsx'
 import { PracticeTargetsLayer } from './PracticeTargetsLayer.tsx'
 import { RivalAvatar } from './RivalAvatar.tsx'
@@ -612,7 +614,7 @@ function JumpPadsVisual() {
   )
 }
 
-/** Animated 3D Arena Supply Crates (Weapon Swap, Math Helper +1, Knife/Fist Upgrade). */
+/** Upgraded Full-3D Arena Supply Drop Stations (3D GLB Weapon Hologram, 3D Math Core, 3D Plasma Katana). */
 function ArenaPickupCrates() {
   const crates = useGameStore((s) => s.room?.crates)
   const meshesRef = useRef<Array<THREE.Group | null>>([])
@@ -622,7 +624,7 @@ function ArenaPickupCrates() {
     meshesRef.current.forEach((grp, idx) => {
       if (!grp) return
       grp.rotation.y = t * 1.45 + idx * 0.9
-      grp.position.y = 0.85 + Math.sin(t * 2.6 + idx) * 0.16
+      grp.position.y = 1.15 + Math.sin(t * 2.5 + idx) * 0.16
     })
   })
 
@@ -638,39 +640,170 @@ function ArenaPickupCrates() {
             : crate.kind === 'math_helper'
               ? '#fbbf24'
               : '#fb7185'
+        const label =
+          crate.kind === 'weapon_swap'
+            ? 'เปลี่ยนปืน (3D WEAPON)'
+            : crate.kind === 'math_helper'
+              ? 'ตัวช่วยโจทย์ +1'
+              : 'อัพมีด / คาตานะ +1'
+
         return (
           <group key={crate.id} position={[crate.position.x, crate.position.y, crate.position.z]}>
-            {/* Glowing Floor Pad */}
-            <mesh position={[0, 0.04, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-              <ringGeometry args={[0.75, 1.15, 24]} />
-              <meshBasicMaterial color={color} transparent opacity={0.7} side={THREE.DoubleSide} />
+            {/* Sculpted 3D Octagonal Supply Pedestal */}
+            <mesh position={[0, 0.1, 0]} receiveShadow>
+              <cylinderGeometry args={[0.92, 1.16, 0.2, 8]} />
+              <meshStandardMaterial color="#1e293b" metalness={0.55} roughness={0.32} />
             </mesh>
-            {/* Floating Rotating Supply Crate / Crystal */}
+            <mesh position={[0, 0.21, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+              <ringGeometry args={[0.68, 0.92, 24]} />
+              <meshStandardMaterial
+                color={color}
+                emissive={color}
+                emissiveIntensity={2.4}
+                side={THREE.DoubleSide}
+              />
+            </mesh>
+
+            {/* Translucent Vertical 3D Light Beacon so crates stand out across the 92x112m Arena */}
+            <mesh position={[0, 2.8, 0]}>
+              <cylinderGeometry args={[0.42, 0.72, 5.2, 12, 1, true]} />
+              <meshBasicMaterial
+                color={color}
+                transparent
+                opacity={0.11}
+                side={THREE.DoubleSide}
+                depthWrite={false}
+              />
+            </mesh>
+
+            {/* Floating Rotating 3D Pickup Asset */}
             <group
               ref={(el) => {
                 meshesRef.current[idx] = el
               }}
-              position={[0, 0.85, 0]}
+              position={[0, 1.15, 0]}
             >
-              {crate.kind === 'melee_upgrade' ? (
-                <mesh castShadow>
-                  <octahedronGeometry args={[0.48, 0]} />
-                  <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.6} metalness={0.4} roughness={0.2} />
-                </mesh>
-              ) : (
-                <mesh castShadow>
-                  <boxGeometry args={[0.74, 0.74, 0.74]} />
-                  <meshStandardMaterial color="#1e293b" emissive={color} emissiveIntensity={0.65} metalness={0.35} roughness={0.25} />
-                </mesh>
+              {crate.kind === 'weapon_swap' && (
+                <group>
+                  <Suspense
+                    fallback={
+                      <mesh castShadow>
+                        <boxGeometry args={[0.7, 0.45, 0.9]} />
+                        <meshStandardMaterial color="#1e293b" emissive={color} emissiveIntensity={0.9} />
+                      </mesh>
+                    }
+                  >
+                    <group position={[0, 0.05, 0.15]} rotation={[0.12, 0, 0]}>
+                      <ImportedWeaponModel weapon="rifle" accent={color} scaleMultiplier={1.65} />
+                    </group>
+                  </Suspense>
+                  <mesh rotation={[Math.PI / 2, 0, 0]}>
+                    <torusGeometry args={[0.78, 0.03, 10, 28]} />
+                    <meshStandardMaterial color={color} emissive={color} emissiveIntensity={2.2} />
+                  </mesh>
+                </group>
               )}
-              <mesh rotation={[Math.PI / 4, Math.PI / 4, 0]}>
-                <torusGeometry args={[0.64, 0.035, 8, 24]} />
-                <meshBasicMaterial color={color} />
-              </mesh>
+
+              {crate.kind === 'math_helper' && (
+                <group>
+                  {/* 3D Gyroscopic Math Polyhedron Core */}
+                  <mesh castShadow>
+                    <icosahedronGeometry args={[0.42, 0]} />
+                    <meshStandardMaterial
+                      color="#fef08a"
+                      emissive={color}
+                      emissiveIntensity={1.9}
+                      metalness={0.5}
+                      roughness={0.2}
+                    />
+                  </mesh>
+                  <mesh rotation={[Math.PI / 3, 0, 0]}>
+                    <torusGeometry args={[0.66, 0.032, 10, 28]} />
+                    <meshStandardMaterial color={color} emissive={color} emissiveIntensity={2.4} />
+                  </mesh>
+                  <mesh rotation={[-Math.PI / 3, Math.PI / 2, 0]}>
+                    <torusGeometry args={[0.56, 0.025, 10, 24]} />
+                    <meshStandardMaterial color="#fde047" emissive="#f59e0b" emissiveIntensity={2.2} />
+                  </mesh>
+                </group>
+              )}
+
+              {crate.kind === 'melee_upgrade' && (
+                <group rotation={[0, 0, -0.45]}>
+                  {/* 3D Sculpted Plasma Cyber Katana */}
+                  <mesh position={[0, -0.42, 0]}>
+                    <cylinderGeometry args={[0.045, 0.05, 0.34, 10]} />
+                    <meshStandardMaterial color="#0f172a" metalness={0.65} roughness={0.4} />
+                  </mesh>
+                  <mesh position={[0, -0.22, 0]}>
+                    <cylinderGeometry args={[0.15, 0.15, 0.03, 8]} />
+                    <meshStandardMaterial color="#e2e8f0" emissive={color} emissiveIntensity={1.8} />
+                  </mesh>
+                  <mesh position={[0, 0.28, 0]} castShadow>
+                    <boxGeometry args={[0.045, 0.96, 0.1]} />
+                    <meshStandardMaterial
+                      color="#fda4af"
+                      emissive={color}
+                      emissiveIntensity={2.8}
+                      metalness={0.75}
+                      roughness={0.18}
+                    />
+                  </mesh>
+                  <mesh position={[0, 0.84, 0]}>
+                    <coneGeometry args={[0.065, 0.2, 4]} />
+                    <meshStandardMaterial color="#fff1f2" emissive={color} emissiveIntensity={3.2} />
+                  </mesh>
+                  <mesh rotation={[Math.PI / 2, 0, 0]}>
+                    <torusGeometry args={[0.68, 0.028, 8, 24]} />
+                    <meshStandardMaterial color="#22d3ee" emissive="#22d3ee" emissiveIntensity={2.2} />
+                  </mesh>
+                </group>
+              )}
             </group>
+
+            {/* Floating 3D Hologram Tag */}
+            <Html position={[0, 2.35, 0]} center distanceFactor={18} occlude={false}>
+              <div
+                className="pointer-events-none px-2 py-0.5 text-[10px] font-thai font-bold whitespace-nowrap border bg-slate-950/85 backdrop-blur-sm"
+                style={{ color, borderColor: `${color}99` }}
+              >
+                {label}
+              </div>
+            </Html>
           </group>
         )
       })}
+    </group>
+  )
+}
+
+/** High-altitude 3D Floating Holographic Geometric Rings & Polyhedrons for deep 3D arena scale. */
+function ArenaSkyHolograms() {
+  const ringARef = useRef<THREE.Mesh>(null)
+  const ringBRef = useRef<THREE.Mesh>(null)
+
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    if (ringARef.current) {
+      ringARef.current.rotation.z = t * 0.25
+      ringARef.current.rotation.x = Math.PI / 2 + Math.sin(t * 0.4) * 0.08
+    }
+    if (ringBRef.current) {
+      ringBRef.current.rotation.z = -t * 0.18
+      ringBRef.current.rotation.y = Math.cos(t * 0.35) * 0.08
+    }
+  })
+
+  return (
+    <group position={[0, 12.6, 0]}>
+      <mesh ref={ringARef} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[12.5, 0.14, 12, 48]} />
+        <meshStandardMaterial color="#38bdf8" emissive="#22d3ee" emissiveIntensity={1.6} />
+      </mesh>
+      <mesh ref={ringBRef} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.8, 0]}>
+        <torusGeometry args={[18.5, 0.1, 10, 56]} />
+        <meshStandardMaterial color="#fb7185" emissive="#f43f5e" emissiveIntensity={1.2} />
+      </mesh>
     </group>
   )
 }
@@ -794,6 +927,7 @@ function ArenaWorld() {
       ))}
 
       <StadiumRoofTrusses />
+      <ArenaSkyHolograms />
       <TeamBaseLandmarks />
       <ArenaPickupCrates />
       <CenterMathCoreReactor />
@@ -822,8 +956,8 @@ export function ArenaScene() {
   return (
     <div className="fixed inset-0 z-0">
       <Canvas
-        camera={{ fov: 75, near: 0.06, far: 180, position: [0, 10, 26] }}
-        dpr={1}
+        camera={{ fov: 75, near: 0.06, far: 240, position: [0, 14, 42] }}
+        dpr={[1, 1.5]}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
       >
         <ArenaWorld />

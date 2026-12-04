@@ -182,6 +182,34 @@ export function RivalAvatar({ player }: RivalAvatarProps) {
             <ImportedWeaponModel weapon={player.weapon} accent={weaponColor} scaleMultiplier={1.08} />
           </Suspense>
         </group>
+      ) : player.meleeTier >= 2 ? (
+        <group position={[0.42, 0.92, -0.34]} rotation={[-0.65, 0, -0.2]}>
+          {/* Hilt */}
+          <mesh position={[0, -0.12, 0]}>
+            <cylinderGeometry args={[0.028, 0.032, 0.22, 8]} />
+            <meshStandardMaterial color="#0f172a" metalness={0.6} roughness={0.4} />
+          </mesh>
+          {/* Guard */}
+          <mesh position={[0, 0, 0]}>
+            <boxGeometry args={[0.14, 0.03, 0.06]} />
+            <meshStandardMaterial
+              color={player.meleeTier >= 3 ? '#22d3ee' : '#fb7185'}
+              emissive={player.meleeTier >= 3 ? '#22d3ee' : '#fb7185'}
+              emissiveIntensity={2.6}
+            />
+          </mesh>
+          {/* Glowing 3D Blade / Quantum Katana */}
+          <mesh position={[0, player.meleeTier >= 3 ? 0.52 : 0.32, 0]}>
+            <boxGeometry args={[0.035, player.meleeTier >= 3 ? 0.96 : 0.58, 0.07]} />
+            <meshStandardMaterial
+              color={player.meleeTier >= 3 ? '#38bdf8' : '#fb7185'}
+              emissive={player.meleeTier >= 3 ? '#22d3ee' : '#f43f5e'}
+              emissiveIntensity={3.6}
+              metalness={0.7}
+              roughness={0.18}
+            />
+          </mesh>
+        </group>
       ) : (
         <group>
           {/* Left & Right Glowing Cyber Gauntlets */}
